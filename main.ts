@@ -15,4 +15,6 @@ Tips: 1) Keep oil at 175°C (thermometer!) — cooler oil soaks in and turns gre
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 // Gate: entry.txt must be 1–1000 chars of UTF-8 text; this recipe is kept under it.
+// Guard: refuse to write an entry outside the 1–1000 char window.
+if (recipe.length < 1 || recipe.length > 1000) throw new Error(`entry length ${recipe.length} outside 1-1000 chars`);
 writeFileSync(`${outDir}/entry.txt`, recipe, "utf8");
